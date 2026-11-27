@@ -1,0 +1,107 @@
+.editorial-stage {
+  position: fixed;
+  left: clamp(1.25rem, 8.5vw, 8.5rem);
+  bottom: 5.4rem;
+  z-index: 22;
+  max-width: min(460px, calc(100vw - 2.5rem));
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+
+  &.in-transit {
+    opacity: 0.42;
+    transform: translateY(6px);
+  }
+}
+
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+
+  .index-badge {
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(103, 212, 255, 0.14);
+    border: 1px solid var(--planet-accent, var(--accent-cyan));
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--planet-accent, var(--accent-cyan));
+  }
+
+  .category-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+  }
+}
+
+.editorial-heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.78);
+}
+
+.editorial-description {
+  margin-top: 1rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.88);
+}
+
+.editorial-fact {
+  margin-top: 1.15rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--planet-accent, var(--accent-cyan));
+
+  .fact-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    color: var(--planet-accent, var(--accent-cyan));
+    margin-bottom: 0.24rem;
+  }
+
+  p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 1120px) {
+  .editorial-stage {
+    left: clamp(1.25rem, 6vw, 4.5rem);
+    top: 5.2rem;
+    bottom: auto;
+    max-width: min(440px, calc(100vw - 2.5rem));
+  }
+}
+
+@media (max-width: 768px) {
+  .editorial-stage {
+    left: var(--hud-padding);
+    top: 4.5rem;
+  }
+
+  .editorial-description {
+    font-size: 0.84rem;
+    line-height: 1.52;
+  }
+
+  .editorial-fact {
+    display: none;
+  }
+}

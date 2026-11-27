@@ -1,0 +1,48 @@
+@let state = assetLoader.progress();
+
+@if (!assetLoader.isReady()) {
+  <div class="loading-overlay" role="status" aria-live="polite">
+    <div class="starfield-backdrop" aria-hidden="true"></div>
+
+    <div class="loader-card">
+      <div class="orbital-emblem" aria-hidden="true">
+        <span class="sun-dot"></span>
+        <span class="orbit-ring r1"></span>
+        <span class="orbit-ring r2"></span>
+      </div>
+
+      <h1 class="loader-title">SOLAR <span class="slash">/</span> ODYSSEY</h1>
+      <p class="loader-subtitle">INITIALIZING HELIOCENTRIC TELEMETRY &amp; PLANETARY TEXTURES</p>
+
+      @if (state.status !== 'error') {
+        <div class="progress-wrapper">
+          <div class="progress-meta">
+            <span class="asset-name">{{ state.currentAsset }}</span>
+            <span class="pct">{{ state.percentage }}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" [style.width.%]="state.percentage"></div>
+          </div>
+          <div class="asset-count">
+            ASSETS VERIFIED: {{ state.loadedCount }} / {{ state.totalCount }}
+          </div>
+        </div>
+      } @else {
+        <div class="error-box" role="alert">
+          <p class="error-title">TEXTURE ASSET LOADING ERROR</p>
+          <p class="error-detail">{{ state.errorMessage }}</p>
+          @if (state.failedAssets.length > 0) {
+            <ul class="failed-list">
+              @for (item of state.failedAssets; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+          <button type="button" class="retry-btn" (click)="retry()">
+            RETRY ASSET INITIALIZATION
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

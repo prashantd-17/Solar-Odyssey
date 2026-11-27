@@ -1,0 +1,38 @@
+@let planet = solarSystem.activePlanet();
+
+<app-loading-screen />
+
+<app-solar-scene />
+
+<app-space-header />
+
+<app-planet-navigation />
+
+<section
+  class="editorial-stage"
+  [class.in-transit]="solarSystem.isTransitioning()"
+  [style.--planet-accent]="planet.visual.accentHex"
+  aria-live="polite">
+  <div class="editorial-kicker">
+    <span class="index-badge">{{ planet.code }}</span>
+    <span class="category-label">{{ planet.category }}</span>
+  </div>
+
+  <h1 class="editorial-heading">
+    <span>{{ planet.editorialHeadline[0] }}</span>
+    <span>{{ planet.editorialHeadline[1] }}</span>
+  </h1>
+
+  <p class="editorial-description">
+    {{ planet.description }}
+  </p>
+
+  <div class="editorial-fact">
+    <span class="fact-tag">OBSERVATION NOTE</span>
+    <p>{{ planet.keyFact }}</p>
+  </div>
+</section>
+
+<app-planet-information />
+
+<app-exploration-controls />

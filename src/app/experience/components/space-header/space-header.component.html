@@ -1,0 +1,52 @@
+<header class="space-header">
+  <div class="brand-cluster">
+    <button
+      type="button"
+      class="brand-button"
+      (click)="resetToEarth()"
+      aria-label="Return to Earth — Solar Odyssey Home">
+      <span class="orbital-mark" aria-hidden="true">
+        <span class="core"></span>
+        <span class="ring"></span>
+      </span>
+      <span class="brand-text">
+        <span class="logo">SOLAR <span class="slash">/</span> ODYSSEY</span>
+        <span class="subtitle">AN IMMERSIVE SPACE JOURNEY</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="status-pill" aria-live="polite">
+    <span class="pulse-dot" [style.background]="solarSystem.activePlanet().visual.accentHex"></span>
+    <span class="sector-label">
+      DESTINATION {{ solarSystem.activePlanet().code }} / 08
+    </span>
+    <span class="divider">·</span>
+    <span class="planet-tag">{{ solarSystem.activePlanet().name }}</span>
+  </div>
+
+  <div class="header-actions">
+    <button
+      type="button"
+      class="hud-btn audio-btn"
+      [class.active]="audioService.isEnabled()"
+      (click)="toggleAudio()"
+      [attr.aria-pressed]="audioService.isEnabled()"
+      [title]="audioService.isEnabled() ? 'Mute ambient space audio' : 'Enable ambient space audio'">
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="btn-label">{{ audioService.isEnabled() ? 'AUDIO ON' : 'AUDIO OFF' }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="hud-btn explore-btn"
+      [class.active]="solarSystem.isDirectoryOpen()"
+      (click)="toggleExploreMenu()"
+      [attr.aria-expanded]="solarSystem.isDirectoryOpen()">
+      <span class="grid-icon" aria-hidden="true">❖</span>
+      <span>{{ solarSystem.isDirectoryOpen() ? 'CLOSE' : 'EXPLORE' }}</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,458 @@
+import { PlanetDefinition } from '../core/models/planet.model';
+
+/**
+ * Complete planetary catalog for SOLAR ODYSSEY.
+ * Journey sequence:
+ * 01. Earth -> 02. Mercury -> 03. Venus -> 04. Mars ->
+ * 05. Jupiter -> 06. Saturn -> 07. Uranus -> 08. Neptune
+ *
+ * Note on Scale:
+ * Scientific telemetry values reflect NASA JPL Planetary Fact Sheets.
+ * Visual 3D orbital radii and planetary radii use a compressed logarithmic scale
+ * around the central Sun at (0, 0, 0) so every world occupies a distinct 3D orbital
+ * position with safe camera transit corridors.
+ */
+export const PLANETS_DATA: readonly PlanetDefinition[] = [
+  {
+    id: 'earth',
+    index: 0,
+    code: '01',
+    name: 'EARTH',
+    subtitle: 'TERRA // THIRD ORBIT',
+    category: 'TERRESTRIAL BIOSPHERE',
+    editorialHeadline: ['OUR HOME.', 'OUR BEGINNING.'],
+    description:
+      'A pale blue dot suspended in an ocean of darkness. Liquid oceans cover seventy-one percent of its crust beneath a dynamic nitrogen-oxygen veil—the only world known to harbor life. This is where every journey begins.',
+    keyFact:
+      'Earth’s magnetosphere and dense atmosphere shield surface liquid water from solar wind stripping.',
+    telemetry: {
+      planetType: 'Terrestrial World',
+      distanceFromSunAu: '1.00 AU',
+      distanceFromSunKm: '149.6M km',
+      diameterKm: '12,742 km',
+      rotationPeriod: '23h 56m',
+      orbitalPeriod: '365.25 days',
+      meanTemperature: '+15 °C',
+      confirmedMoons: '1 (Luna)',
+      axialTiltDeg: 23.44,
+      surfaceGravity: '9.81 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/earth/earth_day.jpg',
+      bump: 'assets/textures/earth/earth_bump.jpg',
+      specular: 'assets/textures/earth/earth_specular.jpg',
+      clouds: 'assets/textures/earth/earth_clouds.png',
+      night: 'assets/textures/earth/earth_night.jpg',
+    },
+    visual: {
+      visualRadius: 4.8,
+      visualOrbitRadius: 74,
+      orbitalInclinationDeg: 0.0,
+      initialOrbitalAngleDeg: 28,
+      rotationSpeedRadPerSec: 0.055,
+      retrograde: false,
+      axialTiltDeg: 23.44,
+      bumpScale: 0.14,
+      shininess: 32,
+      accentHex: '#67d4ff',
+      atmosphereColor: '#4da6ff',
+      atmosphereIntensity: 1.0,
+      hasClouds: true,
+      cloudRotationMultiplier: 1.38,
+      hasNightLights: true,
+    },
+    waypoint: {
+      planetId: 'earth',
+      // Positioned to showcase sunlit continents/oceans + twilight terminator city lights
+      cameraOffset: [10.8, 3.4, 9.6],
+      lookAtOffset: [-1.1, 0.0, 0.0],
+      approachControlPoints: [],
+      fov: 42,
+    },
+  },
+  {
+    id: 'mercury',
+    index: 1,
+    code: '02',
+    name: 'MERCURY',
+    subtitle: 'HERMES // INNERMOST ORBIT',
+    category: 'SCORCHED IRON WORLD',
+    editorialHeadline: ['FORGED IN', 'SOLAR FIRE.'],
+    description:
+      'Diving deep into the Sun’s gravity well, Mercury endures blistering daytime radiation and freezing starlit nights. Its ancient silicate crust preserves billions of years of asteroid impacts and the colossal Caloris Basin.',
+    keyFact:
+      'An oversized iron-nickel core makes up nearly 85% of Mercury’s radius.',
+    telemetry: {
+      planetType: 'Terrestrial World',
+      distanceFromSunAu: '0.39 AU',
+      distanceFromSunKm: '57.9M km',
+      diameterKm: '4,879 km',
+      rotationPeriod: '58d 15h',
+      orbitalPeriod: '87.97 days',
+      meanTemperature: '+167 °C',
+      confirmedMoons: '0',
+      axialTiltDeg: 0.03,
+      surfaceGravity: '3.70 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/mercury/mercury_albedo.jpg',
+      bump: 'assets/textures/mercury/mercury_bump.jpg',
+    },
+    visual: {
+      visualRadius: 2.7,
+      visualOrbitRadius: 34,
+      orbitalInclinationDeg: 7.0,
+      initialOrbitalAngleDeg: 118,
+      rotationSpeedRadPerSec: 0.022,
+      retrograde: false,
+      axialTiltDeg: 0.03,
+      bumpScale: 0.16,
+      shininess: 6,
+      accentHex: '#c8cdd6',
+    },
+    waypoint: {
+      planetId: 'mercury',
+      cameraOffset: [-6.4, 2.5, 6.2],
+      lookAtOffset: [0.55, 0.0, 0.0],
+      // Sweeps gracefully inward from Earth without approaching the Sun's core
+      approachControlPoints: [
+        [58, 12, 54],
+        [24, 14, 46],
+      ],
+      fov: 40,
+    },
+  },
+  {
+    id: 'venus',
+    index: 2,
+    code: '03',
+    name: 'VENUS',
+    subtitle: 'APHRODITE // SECOND ORBIT',
+    category: 'SUPER-GREENHOUSE WORLD',
+    editorialHeadline: ['SHROUDED IN', 'GOLDEN CLOUDS.'],
+    description:
+      'Beneath dense, super-rotating decks of sulfuric acid clouds lies a high-pressure volcanic furnace. Venus spins backwards on its axis, wrapped in an opaque golden atmosphere that traps solar heat in a runaway greenhouse.',
+    keyFact:
+      'A single sidereal day on Venus (243 Earth days) lasts longer than its entire year (224.7 Earth days).',
+    telemetry: {
+      planetType: 'Terrestrial World',
+      distanceFromSunAu: '0.72 AU',
+      distanceFromSunKm: '108.2M km',
+      diameterKm: '12,104 km',
+      rotationPeriod: '243d 00h (R)',
+      orbitalPeriod: '224.70 days',
+      meanTemperature: '+464 °C',
+      confirmedMoons: '0',
+      axialTiltDeg: 177.36,
+      surfaceGravity: '8.87 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/venus/venus_atmosphere.jpg',
+      bump: 'assets/textures/venus/venus_surface.jpg',
+    },
+    visual: {
+      visualRadius: 4.5,
+      visualOrbitRadius: 53,
+      orbitalInclinationDeg: 3.39,
+      initialOrbitalAngleDeg: 215,
+      rotationSpeedRadPerSec: 0.018,
+      retrograde: true,
+      axialTiltDeg: 177.36,
+      bumpScale: 0.04,
+      shininess: 14,
+      accentHex: '#f5c26b',
+      atmosphereColor: '#f2b857',
+      atmosphereIntensity: 0.92,
+    },
+    waypoint: {
+      planetId: 'venus',
+      cameraOffset: [-10.2, 3.2, -8.8],
+      lookAtOffset: [0.95, 0.0, 0.0],
+      // Curves safely around the negative-X side of the Sun with wide clearance
+      approachControlPoints: [
+        [-38, 10, 26],
+        [-52, 8, -8],
+      ],
+      fov: 42,
+    },
+  },
+  {
+    id: 'mars',
+    index: 3,
+    code: '04',
+    name: 'MARS',
+    subtitle: 'ARES // FOURTH ORBIT',
+    category: 'IRON-OXIDE FRONTIER',
+    editorialHeadline: ['RUST CANYONS.', 'ANCIENT SEAS.'],
+    description:
+      'Beyond Earth’s orbit rises the Red Planet—home to Olympus Mons, the tallest volcano in the Solar System, and Valles Marineris, a tectonic rift stretching four thousand kilometers across iron-rich desert plains.',
+    keyFact:
+      'Seasonal carbon-dioxide and water-ice polar caps expand and retreat with Mars’s 25.19° axial tilt.',
+    telemetry: {
+      planetType: 'Terrestrial World',
+      distanceFromSunAu: '1.52 AU',
+      distanceFromSunKm: '227.9M km',
+      diameterKm: '6,779 km',
+      rotationPeriod: '24h 37m',
+      orbitalPeriod: '686.98 days',
+      meanTemperature: '-65 °C',
+      confirmedMoons: '2 (Phobos, Deimos)',
+      axialTiltDeg: 25.19,
+      surfaceGravity: '3.72 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/mars/mars_albedo.jpg',
+      bump: 'assets/textures/mars/mars_bump.jpg',
+    },
+    visual: {
+      visualRadius: 3.5,
+      visualOrbitRadius: 98,
+      orbitalInclinationDeg: 1.85,
+      initialOrbitalAngleDeg: 308,
+      rotationSpeedRadPerSec: 0.052,
+      retrograde: false,
+      axialTiltDeg: 25.19,
+      bumpScale: 0.15,
+      shininess: 8,
+      accentHex: '#f07b54',
+      atmosphereColor: '#e07a4f',
+      atmosphereIntensity: 0.55,
+    },
+    waypoint: {
+      planetId: 'mars',
+      cameraOffset: [7.8, 2.8, -8.2],
+      lookAtOffset: [-0.75, 0.0, 0.0],
+      // Sweeps outward across the southern quadrant well outside Earth's and Sun's orbits
+      approachControlPoints: [
+        [-28, 11, -68],
+        [26, 9, -88],
+      ],
+      fov: 41,
+    },
+  },
+  {
+    id: 'jupiter',
+    index: 4,
+    code: '05',
+    name: 'JUPITER',
+    subtitle: 'ZEUS // FIFTH ORBIT',
+    category: 'COLOSSAL GAS GIANT',
+    editorialHeadline: ['KING OF', 'THE WORLDS.'],
+    description:
+      'More than twice as massive as all other planets combined, Jupiter is banded by counter-flowing jet streams of ammonia clouds and crowned by the Great Red Spot—an anticyclonic storm wider than Earth itself.',
+    keyFact:
+      'Completing a full rotation in under ten hours, Jupiter’s rapid spin visibly flattens its poles.',
+    telemetry: {
+      planetType: 'Gas Giant',
+      distanceFromSunAu: '5.20 AU',
+      distanceFromSunKm: '778.5M km',
+      diameterKm: '139,820 km',
+      rotationPeriod: '09h 55m',
+      orbitalPeriod: '11.86 years',
+      meanTemperature: '-110 °C',
+      confirmedMoons: '95 (Io, Europa, Ganymede, Callisto)',
+      axialTiltDeg: 3.13,
+      surfaceGravity: '24.79 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/jupiter/jupiter_albedo.jpg',
+    },
+    visual: {
+      visualRadius: 10.6,
+      visualOrbitRadius: 146,
+      orbitalInclinationDeg: 1.31,
+      initialOrbitalAngleDeg: 42,
+      rotationSpeedRadPerSec: 0.095,
+      retrograde: false,
+      axialTiltDeg: 3.13,
+      bumpScale: 0.0,
+      shininess: 12,
+      accentHex: '#e6a875',
+      atmosphereColor: '#d99b66',
+      atmosphereIntensity: 0.65,
+    },
+    waypoint: {
+      planetId: 'jupiter',
+      cameraOffset: [23.5, 6.2, 21.0],
+      lookAtOffset: [-2.4, 0.0, 0.0],
+      // Crosses the asteroid belt outside Mars's orbit into the outer solar system
+      approachControlPoints: [
+        [98, 12, -52],
+        [124, 10, 26],
+      ],
+      fov: 44,
+    },
+  },
+  {
+    id: 'saturn',
+    index: 5,
+    code: '06',
+    name: 'SATURN',
+    subtitle: 'CRONUS // SIXTH ORBIT',
+    category: 'RINGED GAS GIANT',
+    editorialHeadline: ['JEWEL OF', 'THE ECLIPTIC.'],
+    description:
+      'Encircled by an intricate architecture of water-ice ringlets spanning nearly three hundred thousand kilometers, Saturn glides through the outer dark with golden atmospheric belts and razor-sharp ring divisions.',
+    keyFact:
+      'The Cassini Division is a 4,800 km gravitational gap cleared by orbital resonance with Saturn’s moon Mimas.',
+    telemetry: {
+      planetType: 'Gas Giant',
+      distanceFromSunAu: '9.58 AU',
+      distanceFromSunKm: '1.43B km',
+      diameterKm: '116,460 km',
+      rotationPeriod: '10h 33m',
+      orbitalPeriod: '29.45 years',
+      meanTemperature: '-140 °C',
+      confirmedMoons: '146 (Titan, Enceladus, Rhea)',
+      axialTiltDeg: 26.73,
+      surfaceGravity: '10.44 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/saturn/saturn_albedo.jpg',
+      ring: 'assets/textures/saturn/saturn_ring.png',
+    },
+    visual: {
+      visualRadius: 8.8,
+      visualOrbitRadius: 198,
+      orbitalInclinationDeg: 2.49,
+      initialOrbitalAngleDeg: 146,
+      rotationSpeedRadPerSec: 0.085,
+      retrograde: false,
+      axialTiltDeg: 26.73,
+      bumpScale: 0.0,
+      shininess: 12,
+      accentHex: '#ebd094',
+      atmosphereColor: '#e3c382',
+      atmosphereIntensity: 0.58,
+      hasRings: true,
+      ringInnerRadius: 11.4,
+      ringOuterRadius: 22.8,
+    },
+    waypoint: {
+      planetId: 'saturn',
+      // Elevated vantage angle to showcase the ring plane, Cassini Division, and planetary shadow
+      cameraOffset: [-24.0, 12.6, 22.5],
+      lookAtOffset: [2.1, -0.4, 0.0],
+      approachControlPoints: [
+        [44, 24, 168],
+        [-78, 22, 162],
+      ],
+      fov: 45,
+    },
+  },
+  {
+    id: 'uranus',
+    index: 6,
+    code: '07',
+    name: 'URANUS',
+    subtitle: 'OURANOS // SEVENTH ORBIT',
+    category: 'TILTED ICE GIANT',
+    editorialHeadline: ['ROLLING ON', 'ITS SIDE.'],
+    description:
+      'Knocked onto an extreme ninety-eight-degree axial tilt in the dawn of the Solar System, Uranus rolls around the Sun like a celestial gyroscope, wrapped in serene cyan methane haze and thirteen narrow dark rings.',
+    keyFact:
+      'Each pole of Uranus experiences 42 continuous years of sunlight followed by 42 years of darkness.',
+    telemetry: {
+      planetType: 'Ice Giant',
+      distanceFromSunAu: '19.20 AU',
+      distanceFromSunKm: '2.87B km',
+      diameterKm: '50,724 km',
+      rotationPeriod: '17h 14m (R)',
+      orbitalPeriod: '84.02 years',
+      meanTemperature: '-195 °C',
+      confirmedMoons: '28 (Titania, Oberon, Miranda)',
+      axialTiltDeg: 97.77,
+      surfaceGravity: '8.69 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/uranus/uranus_albedo.jpg',
+      ring: 'assets/textures/uranus/uranus_ring.png',
+    },
+    visual: {
+      visualRadius: 6.2,
+      visualOrbitRadius: 252,
+      orbitalInclinationDeg: 0.77,
+      initialOrbitalAngleDeg: 244,
+      rotationSpeedRadPerSec: 0.068,
+      retrograde: true,
+      axialTiltDeg: 97.77,
+      bumpScale: 0.0,
+      shininess: 16,
+      accentHex: '#82e6f2',
+      atmosphereColor: '#7be3f0',
+      atmosphereIntensity: 0.72,
+      hasRings: true,
+      ringInnerRadius: 8.2,
+      ringOuterRadius: 12.6,
+    },
+    waypoint: {
+      planetId: 'uranus',
+      cameraOffset: [-15.2, 5.4, -14.8],
+      lookAtOffset: [1.3, 0.0, 0.0],
+      approachControlPoints: [
+        [-210, 18, 22],
+        [-196, 12, -135],
+      ],
+      fov: 42,
+    },
+  },
+  {
+    id: 'neptune',
+    index: 7,
+    code: '08',
+    name: 'NEPTUNE',
+    subtitle: 'POSEIDON // OUTERMOST FRONTIER',
+    category: 'SUPERSONIC ICE GIANT',
+    editorialHeadline: ['AZURE WINDS', 'AT THE EDGE.'],
+    description:
+      'Four and a half billion kilometers from solar warmth, Neptune’s cobalt atmosphere is whipped by the fastest planetary winds in the Solar System—supersonic gales exceeding two thousand kilometers per hour.',
+    keyFact:
+      'Neptune was the first planet located through mathematical orbital prediction rather than direct sky survey.',
+    telemetry: {
+      planetType: 'Ice Giant',
+      distanceFromSunAu: '30.05 AU',
+      distanceFromSunKm: '4.50B km',
+      diameterKm: '49,244 km',
+      rotationPeriod: '16h 06m',
+      orbitalPeriod: '164.80 years',
+      meanTemperature: '-200 °C',
+      confirmedMoons: '16 (Triton, Proteus, Nereid)',
+      axialTiltDeg: 28.32,
+      surfaceGravity: '11.15 m/s²',
+    },
+    textures: {
+      albedo: 'assets/textures/neptune/neptune_albedo.jpg',
+    },
+    visual: {
+      visualRadius: 6.0,
+      visualOrbitRadius: 306,
+      orbitalInclinationDeg: 1.77,
+      initialOrbitalAngleDeg: 332,
+      rotationSpeedRadPerSec: 0.072,
+      retrograde: false,
+      axialTiltDeg: 28.32,
+      bumpScale: 0.0,
+      shininess: 18,
+      accentHex: '#5b8cff',
+      atmosphereColor: '#4c7dff',
+      atmosphereIntensity: 0.82,
+    },
+    waypoint: {
+      planetId: 'neptune',
+      cameraOffset: [14.8, 4.8, -14.5],
+      lookAtOffset: [-1.25, 0.0, 0.0],
+      approachControlPoints: [
+        [-12, 16, -278],
+        [145, 11, -252],
+      ],
+      fov: 42,
+    },
+  },
+];
+
+export const ENVIRONMENT_TEXTURES = {
+  sunAlbedo: 'assets/textures/sun/sun_albedo.jpg',
+  deepSpaceNebula: 'assets/textures/environment/deep_space_nebula.jpg',
+} as const;
+
+export const AMBIENT_AUDIO_PATH = 'assets/audio/deep-space-ambient.wav';

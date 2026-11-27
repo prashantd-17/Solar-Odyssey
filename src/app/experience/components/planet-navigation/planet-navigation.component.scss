@@ -1,0 +1,104 @@
+.planet-timeline {
+  position: fixed;
+  left: var(--hud-padding);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 2.02rem;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  width: 1px;
+  background: rgba(145, 180, 235, 0.18);
+  pointer-events: none;
+
+  .timeline-fill {
+    width: 100%;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet));
+    transition: height 0.12s linear;
+  }
+}
+
+.planet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.planet-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.2rem 0.35rem;
+  color: var(--text-muted);
+  transition: color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    transform: translateX(2px);
+  }
+}
+
+.planet-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  width: 1.2rem;
+  text-align: right;
+}
+
+.planet-node {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(145, 180, 235, 0.28);
+  border: 1px solid rgba(180, 210, 255, 0.45);
+  transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.planet-name {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  opacity: 0.68;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.planet-item.active {
+  .planet-trigger {
+    color: var(--text-primary);
+  }
+
+  .planet-node {
+    transform: scale(1.42);
+    background: var(--node-accent, var(--accent-cyan));
+    border-color: #ffffff;
+    box-shadow: 0 0 14px var(--node-accent, var(--accent-cyan));
+  }
+
+  .planet-name {
+    opacity: 1;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 1024px) {
+  .planet-name {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .planet-timeline {
+    display: none;
+  }
+}

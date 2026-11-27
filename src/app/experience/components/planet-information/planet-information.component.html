@@ -1,0 +1,67 @@
+@let planet = solarSystem.activePlanet();
+@let ephemeris = solarSystem.activeEphemeris();
+
+<aside
+  class="telemetry-panel"
+  [class.collapsed]="collapsed()"
+  [style.--planet-accent]="planet.visual.accentHex"
+  aria-label="Planetary Scientific Telemetry">
+  <div class="panel-header">
+    <div class="title-block">
+      <span class="kicker">PLANETARY TELEMETRY // {{ planet.code }}</span>
+      <h2 class="planet-title">{{ planet.name }}</h2>
+      <span class="planet-type">{{ planet.telemetry.planetType }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="collapse-btn"
+      (click)="toggleCollapsed()"
+      [attr.aria-expanded]="!collapsed()"
+      [attr.aria-label]="collapsed() ? 'Expand telemetry data' : 'Minimize telemetry data'">
+      {{ collapsed() ? '+' : '−' }}
+    </button>
+  </div>
+
+  @if (!collapsed()) {
+    <dl class="metrics-grid">
+      <div class="metric">
+        <dt>AVG DISTANCE FROM SUN</dt>
+        <dd>
+          {{ planet.telemetry.distanceFromSunAu }}
+          <small>({{ planet.telemetry.distanceFromSunKm }})</small>
+        </dd>
+      </div>
+
+      <div class="metric">
+        <dt>EQUATORIAL DIAMETER</dt>
+        <dd>{{ planet.telemetry.diameterKm }}</dd>
+      </div>
+
+      <div class="metric">
+        <dt>DAY LENGTH (ROTATION)</dt>
+        <dd>{{ planet.telemetry.rotationPeriod }}</dd>
+      </div>
+
+      <div class="metric">
+        <dt>ORBITAL PERIOD</dt>
+        <dd>{{ planet.telemetry.orbitalPeriod }}</dd>
+      </div>
+
+      <div class="metric">
+        <dt>MEAN TEMPERATURE</dt>
+        <dd>{{ planet.telemetry.meanTemperature }}</dd>
+      </div>
+
+      <div class="metric">
+        <dt>CONFIRMED MOONS</dt>
+        <dd>{{ planet.telemetry.confirmedMoons }}</dd>
+      </div>
+    </dl>
+
+    <div class="ephemeris-footnote">
+      <span>EPOCH: {{ ephemeris.epochLabel }} · HELIOCENTRIC LON {{ ephemeris.heliocentricLongitudeDeg }}°</span>
+      <span>3D orbital radii use logarithmic visual compression; metrics reflect NASA JPL data.</span>
+    </div>
+  }
+</aside>

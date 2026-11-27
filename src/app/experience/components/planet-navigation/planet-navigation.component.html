@@ -1,0 +1,28 @@
+<nav class="planet-timeline" aria-label="Planetary Destinations">
+  <div class="timeline-rail" aria-hidden="true">
+    <div
+      class="timeline-fill"
+      [style.height.%]="solarSystem.journeyProgress() * 100">
+    </div>
+  </div>
+
+  <ul class="planet-list">
+    @for (planet of planets; track planet.id; let idx = $index) {
+      <li class="planet-item" [class.active]="solarSystem.activePlanetIndex() === idx">
+        <button
+          type="button"
+          class="planet-trigger"
+          (click)="selectPlanet(idx)"
+          [attr.aria-current]="solarSystem.activePlanetIndex() === idx ? 'step' : null"
+          [attr.aria-label]="'Navigate to ' + planet.name">
+          <span class="planet-code">{{ planet.code }}</span>
+          <span
+            class="planet-node"
+            [style.--node-accent]="planet.visual.accentHex">
+          </span>
+          <span class="planet-name">{{ planet.name }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</nav>

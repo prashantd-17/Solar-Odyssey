@@ -1,0 +1,20 @@
+<div class="canvas-viewport" aria-hidden="true">
+  <canvas #webglCanvas class="solar-canvas"></canvas>
+  <div class="atmospheric-vignette"></div>
+</div>
+
+@if (contextLost()) {
+  <div class="context-warning" role="alert">
+    <span>WebGL graphics context interrupted. Restoring planetary telemetry...</span>
+  </div>
+}
+
+<main #scrollTrack class="scroll-journey-track" aria-label="Solar System Exploration Timeline">
+  @for (planet of planets; track planet.id) {
+    <section
+      class="planet-scroll-stage"
+      [attr.id]="'destination-' + planet.id"
+      [attr.aria-label]="planet.name + ' exploration sector'">
+    </section>
+  }
+</main>

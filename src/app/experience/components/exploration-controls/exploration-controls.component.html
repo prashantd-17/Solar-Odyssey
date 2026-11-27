@@ -1,0 +1,89 @@
+@let activeIdx = solarSystem.activePlanetIndex();
+@let activePlanet = solarSystem.activePlanet();
+
+<footer class="exploration-footer">
+  <div class="nav-controls">
+    <button
+      type="button"
+      class="nav-step-btn"
+      [disabled]="activeIdx === 0"
+      (click)="goPrevious()"
+      aria-label="Previous planet">
+      <span class="arrow">←</span>
+      <span class="label">PREV</span>
+    </button>
+
+    <div class="counter-readout" aria-live="polite">
+      <span class="current">{{ activePlanet.code }}</span>
+      <span class="sep">/</span>
+      <span class="total">08</span>
+    </div>
+
+    <button
+      type="button"
+      class="nav-step-btn"
+      [disabled]="activeIdx === planets.length - 1"
+      (click)="goNext()"
+      aria-label="Next planet">
+      <span class="label">NEXT</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <div class="scroll-cue" [class.hidden]="solarSystem.journeyProgress() > 0.04">
+    <span class="cue-line"></span>
+    <span>SCROLL OR USE ARROW KEYS TO NAVIGATE THE SOLAR SYSTEM</span>
+  </div>
+
+  <button
+    type="button"
+    class="directory-trigger"
+    (click)="solarSystem.toggleDirectory()">
+    <span>SOLAR DIRECTORY</span>
+    <span class="badge">8 WORLDS</span>
+  </button>
+</footer>
+
+@if (solarSystem.isDirectoryOpen()) {
+  <div
+    class="directory-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Solar System Destination Directory"
+    (click)="closeDirectory()">
+    <div class="directory-modal" (click)="$event.stopPropagation()">
+      <div class="directory-header">
+        <div>
+          <span class="kicker">HELIO-NAVIGATION ARCHIVE</span>
+          <h3>SELECT PLANETARY DESTINATION</h3>
+        </div>
+        <button
+          type="button"
+          class="close-modal-btn"
+          (click)="closeDirectory()"
+          aria-label="Close directory">
+          ✕
+        </button>
+      </div>
+
+      <div class="directory-grid">
+        @for (planet of planets; track planet.id; let idx = $index) {
+          <button
+            type="button"
+            class="planet-card"
+            [class.active]="idx === activeIdx"
+            [style.--card-accent]="planet.visual.accentHex"
+            (click)="selectPlanet(idx)">
+            <div class="card-top">
+              <span class="card-code">{{ planet.code }}</span>
+              <span class="card-dist">{{ planet.telemetry.distanceFromSunAu }}</span>
+            </div>
+            <div class="card-name">{{ planet.name }}</div>
+            <div class="card-type">{{ planet.telemetry.planetType }}</div>
+            <div class="card-desc">{{ planet.category }}</div>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}
